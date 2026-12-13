@@ -63,3 +63,4 @@ jobs:
           IMAGE="$REGISTRY/gitops-app:${GITHUB_SHA::7}"
           docker build -t "$IMAGE" app/
           docker push "$IMAGE"
+          
