@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: gitops-app
-          image: 699092321000.dkr.ecr.us-east-1.amazonaws.com/gitops-app:v1
+          image: 699092321000.dkr.ecr.us-east-1.amazonaws.com/gitops-app:ea695c7
           ports:
             - containerPort: 8080
           env:
