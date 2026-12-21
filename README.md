@@ -32,14 +32,14 @@ I built this to learn how real platform teams ship software. This README explain
 
 ```mermaid
 flowchart LR
-  Dev["Developer"] -->|"git push"| GH["GitHub repository"]
-  GH --> CI["GitHub Actions: test, build image"]
-  CI -->|"asks for temporary credentials (OIDC)"| IAM["AWS IAM role"]
-  CI -->|"push image"| ECR["Amazon ECR"]
-  GH -->|"ArgoCD watches the k8s folder"| Argo["ArgoCD inside the cluster"]
-  Argo -->|"sync"| App["gitops-app pods on EKS"]
-  ECR -->|"nodes pull the image"| App
-  TF["Terraform"] -->|"builds"| Infra["VPC and EKS cluster"]
+  Dev[Developer] -->|git push| GH[GitHub repository]
+  GH --> CI[GitHub Actions - test and build]
+  CI -->|OIDC temporary credentials| IAM[AWS IAM role]
+  CI -->|push image| ECR[Amazon ECR]
+  GH -->|ArgoCD watches k8s folder| Argo[ArgoCD in the cluster]
+  Argo -->|sync| App[gitops-app pods on EKS]
+  ECR -->|nodes pull image| App
+  TF[Terraform] -->|builds| Infra[VPC and EKS cluster]
   Infra --- App
 ```
 
